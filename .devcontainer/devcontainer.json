@@ -1,0 +1,23 @@
+{
+    "name": "TPU-MLIR Dev Container",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "context": ".."
+    },
+    "workspaceFolder": "/workspace",
+    "runArgs": [
+        "--privileged",
+        "--name", "tpu-mlir-devcontainer"
+    ],
+    "customizations": {
+        "vscode": {
+            "settings": {},
+            "extensions": [
+                "ms-vscode.cmake-tools",
+                "ms-python.python",
+                "ms-vscode.cpptools"
+            ]
+        }
+    },
+    "postCreateCommand": "wget https://github.com/sophgo/tpu-mlir/releases/download/v1.24/tpu-mlir-resource.tar && tar -xvf tpu-mlir-resource.tar && rm tpu-mlir-resource.tar && mv regression/ tpu-mlir-resources/"
+}
