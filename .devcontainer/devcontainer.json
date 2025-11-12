@@ -2,12 +2,14 @@
     "name": "TPU-MLIR Dev Container",
     "build": {
         "dockerfile": "Dockerfile",
-        "context": ".."
+        "context": "."
     },
     "workspaceFolder": "/workspace",
     "runArgs": [
         "--privileged",
-        "--name", "tpu-mlir-devcontainer"
+        "--name", "tpu-mlir-devcontainer",
+        "-v",
+        "${localWorkspaceFolder}/volume/workspace:/workspace"
     ],
     "customizations": {
         "vscode": {
@@ -19,5 +21,5 @@
             ]
         }
     },
-    "postCreateCommand": "wget https://github.com/sophgo/tpu-mlir/releases/download/v1.24/tpu-mlir-resource.tar && tar -xvf tpu-mlir-resource.tar && rm tpu-mlir-resource.tar && mv regression/ tpu-mlir-resources/"
+    "postCreateCommand": "mkdir -p /workspace/model_transformer && cp -n /opt/model_transformer/* /workspace/model_transformer/ 2>/dev/null || true && wget https://github.com/sophgo/tpu-mlir/releases/download/v1.24/tpu-mlir-resource.tar && tar -xvf tpu-mlir-resource.tar && rm tpu-mlir-resource.tar && mv regression/ tpu-mlir-resources/"
 }
