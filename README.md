@@ -22,6 +22,28 @@ This `devcontainer` is already configured for `TPU-MLIR` with all necessary depe
 - Once the `devcontainer` is set up and running, you can use the provided `export_bmodel.py` script and `config.yaml` in `/workspace/model_transformer` directory to convert your `onnx` model to `bmodel`.
 
 
+### Example: 
+Export bmodel from yolov5s.onnx
+
+- Create a directory for the model and download the `onnx` file along with the required dataset and images:
+```bash
+cd /workspace
+mkdir -p models/yolov5s && cd models/yolov5s
+wget https://github.com/ultralytics/yolov5/releases/download/v6.0/yolov5s.onnx
+cp -rf ../../tpu_mlir_resource/dataset/COCO2017 .
+cp -rf ../../tpu_mlir_resource/image .
+```
+
+- modify the [`config.yaml`](.devcontainer/config.yaml) file as per your requirements. 
+- Run the export script:
+```bash
+cd /workspace/model_transformer
+python3 export_bmodel.py --config config.yaml
+```
+
+
+
+
 ### References: 
 - [TPU-MLIR GitHub Repository](https://github.com/sophgo/TPU-MLIR)
 - [TPU-MLIR Wiki](https://tpumlir.org/quick_start_en/index.html)
